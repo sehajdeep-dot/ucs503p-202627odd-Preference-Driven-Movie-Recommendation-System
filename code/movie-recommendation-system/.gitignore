@@ -5,3 +5,6 @@ venv/
 .venv/
 .vscode/
 env_files/
+*.db
+
+env.txt

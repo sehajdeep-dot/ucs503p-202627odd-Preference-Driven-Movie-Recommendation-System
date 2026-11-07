@@ -163,80 +163,143 @@
 </div>
 
 
-<!-- USER ACCOUNT BAR -->
-
-<div id="user-account-bar" style="display:none;">
-
-    <span id="logged-user-name" style="display:none;"></span>
-
-    <div class="profile-menu-wrapper">
-
-        <button
-            type="button"
-            class="profile-avatar-button"
-            onclick="toggleProfileMenu()"
-            aria-label="Open profile menu"
-        >
-            <span id="profile-avatar-letter">J</span>
-        </button>
-
-        <div
-            id="profile-menu"
-            class="profile-menu"
-        >
-            <div class="profile-menu-user">
-                <div class="profile-menu-avatar">J</div>
-                <div>
-                    <strong id="profile-menu-name">Jahnavi</strong>
-                    <small>My Account</small>
-                </div>
-            </div>
-
-            <div class="profile-menu-divider"></div>
-
-            <button
-                type="button"
-                class="profile-menu-item"
-                onclick="openLikedMoviesSection()"
-            >
-                <i class="bi bi-heart-fill"></i>
-                <span>Liked Movies</span>
-            </button>
-
-            <button
-                type="button"
-                class="profile-menu-item"
-                onclick="openWatchlistSection()"
-            >
-                <i class="bi bi-bookmark-fill"></i>
-                <span>My Watchlist</span>
-            </button>
-
-            <div class="profile-menu-divider"></div>
-
-            <button
-                type="button"
-                class="profile-menu-item logout-item"
-                onclick="logoutUser()"
-            >
-                <i class="bi bi-box-arrow-right"></i>
-                <span>Logout</span>
-            </button>
-
-        </div>
-
+<!-- =========================================================
+     GLOBAL APP NAVIGATION BAR
+========================================================== -->
+<nav class="app-navbar" id="app-navbar">
+    <div class="nav-brand" onclick="goHome()" role="button" tabindex="0">
+        <span class="nav-brand-icon">🎬</span>
+        <span class="nav-brand-text">Preference Recommender</span>
     </div>
 
-</div>
-</div>
-<button
-    id="login-button"
-    type="button"
-    class="primary-button"
-    onclick="openLogin()">
-    <i class="bi bi-person-circle"></i>
-    Login
-</button>
+    <div class="nav-links" id="nav-links">
+        <button type="button" class="nav-link active" id="nav-item-home" onclick="goHome()">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Home</span>
+        </button>
+        <button type="button" class="nav-link" id="nav-item-discover" onclick="showDiscover()">
+            <i class="bi bi-compass-fill"></i>
+            <span>Discover</span>
+        </button>
+        <button type="button" class="nav-link" id="nav-item-group" onclick="showGroup()">
+            <i class="bi bi-people-fill"></i>
+            <span>Group Mode</span>
+        </button>
+        <button type="button" class="nav-link" id="nav-item-party" onclick="showPartyMode()">
+            <i class="bi bi-tv-fill"></i>
+            <span>Party Mode</span>
+        </button>
+    </div>
+
+    <div class="nav-auth-area">
+        <!-- USER ACCOUNT BAR (DYNAMIC PROFILE) -->
+        <div id="user-account-bar" style="display:none;">
+            <span id="logged-user-name" style="display:none;"></span>
+
+            <div class="profile-menu-wrapper">
+                <button
+                    type="button"
+                    class="profile-avatar-button"
+                    onclick="toggleProfileMenu()"
+                    aria-label="Open profile menu"
+                >
+                    <span id="profile-avatar-letter"></span>
+                </button>
+
+                <div
+                    id="profile-menu"
+                    class="profile-menu"
+                >
+                    <div class="profile-menu-user" onclick="showProfileSection()" role="button" tabindex="0">
+                        <div class="profile-menu-avatar" id="profile-menu-avatar"></div>
+                        <div class="profile-menu-user-details">
+                            <strong id="profile-menu-name"></strong>
+                            <small id="profile-menu-email">My Account</small>
+                        </div>
+                    </div>
+
+                    <div class="profile-menu-divider"></div>
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        onclick="showProfileSection()"
+                    >
+                        <i class="bi bi-person-badge-fill"></i>
+                        <span>My Profile</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        onclick="showFamiliar()"
+                    >
+                        <i class="bi bi-stars"></i>
+                        <span>Familiar Recommendations</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        onclick="showWatchlistSection()"
+                    >
+                        <i class="bi bi-bookmark-fill"></i>
+                        <span>My Watchlist</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        onclick="showLikedMoviesSection()"
+                    >
+                        <i class="bi bi-heart-fill"></i>
+                        <span>Liked Movies</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        onclick="showTasteInsights()"
+                    >
+                        <i class="bi bi-pie-chart-fill"></i>
+                        <span>Taste Insights</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-menu-item"
+                        onclick="startOnboarding(false)"
+                    >
+                        <i class="bi bi-sliders"></i>
+                        <span>Retake Taste Quiz</span>
+                    </button>
+
+                    <div class="profile-menu-divider"></div>
+
+                    <button
+                        type="button"
+                        class="profile-menu-item profile-logout-button"
+                        onclick="logoutUser()"
+                    >
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Log Out</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AUTH LOGIN TRIGGER -->
+        <button
+            type="button"
+            id="nav-login-btn"
+            class="nav-login-button"
+            onclick="openLogin()"
+        >
+            <i class="bi bi-box-arrow-in-right"></i>
+            <span>Log In</span>
+        </button>
+    </div>
+</nav>
 
 
 <div class="container">
@@ -246,136 +309,95 @@
     ====================================================== -->
 
     <section id="home-section" class="section active">
-
-        <header>
-
-            <h1>
-                🎬 Preference-Driven Movie Recommendation System
-            </h1>
-
-            <p>
-                Find something you'll love — or discover something new.
-            </p>
-
-        </header>
-
-
-        <h2>
-            How would you like to choose a movie?
-        </h2>
-
-
-        <div class="mode-container">
-
-            <button
-                class="mode-card"
-                onclick="showIndividual()">
-
-                <span class="mode-icon">
-                    <i class="bi bi-person-fill"></i>
-                </span>
-
-                <h3>
-                    Individual Mode
-                </h3>
-
-                <p>
-                    Get personalized recommendations for yourself.
+        <!-- 2.2 TRENDING MOVIE BANNER AT THE TOP -->
+        <div id="trending-banner" class="trending-banner">
+            <div id="trending-backdrop" class="trending-backdrop"></div>
+            <div class="trending-banner-glow"></div>
+            <div class="trending-banner-content">
+                <span id="trending-badge" class="trending-badge"><i class="bi bi-fire"></i> FEATURED ACROSS OTT IN INDIA</span>
+                <h1 id="trending-title" class="trending-title">Loading Featured Title...</h1>
+                <div class="trending-meta">
+                    <span id="trending-year" class="trending-pill">—</span>
+                    <span id="trending-rating" class="trending-pill rating"><i class="bi bi-star-fill"></i> —</span>
+                    <span id="trending-provider" class="trending-pill provider">—</span>
+                </div>
+                <p id="trending-overview" class="trending-overview">
+                    Discovering popular and trending titles across Indian OTT streaming platforms...
                 </p>
-
-            </button>
-
-
-            <button
-                class="mode-card"
-                onclick="showGroup()">
-
-                <span class="mode-icon">
-                    <i class="bi bi-people-fill"></i>
-                </span>
-
-                <h3>
-                    Group Mode
-                </h3>
-
-                <p>
-                    Find movies that suit everyone's preferences.
-                </p>
-
-            </button>
-
-        </div>
-
-
-        <p class="home-footnote">
-            Recommendations blend your genre picks with live TMDB ratings.
-        </p>
-
-
-        <!-- GENRE PREVIEW STRIP -->
-
-        <div class="genre-preview">
-
-            <p class="genre-preview-label">
-                Explore across
-            </p>
-
-            <div class="genre-preview-row">
-
-                <span>
-                    <i class="bi bi-lightning-charge-fill"></i>
-                    Action
-                </span>
-
-                <span>
-                    <i class="bi bi-compass-fill"></i>
-                    Adventure
-                </span>
-
-                <span>
-                    <i class="bi bi-stars"></i>
-                    Animation
-                </span>
-
-                <span>
-                    <i class="bi bi-emoji-laughing-fill"></i>
-                    Comedy
-                </span>
-
-                <span>
-                    <i class="bi bi-search"></i>
-                    Crime
-                </span>
-
-                <span>
-                    <i class="bi bi-mask"></i>
-                    Drama
-                </span>
-
-                <span>
-                    <i class="bi bi-magic"></i>
-                    Fantasy
-                </span>
-
-                <span>
-                    <i class="bi bi-emoji-dizzy-fill"></i>
-                    Horror
-                </span>
-
-                <span>
-                    <i class="bi bi-heart-fill"></i>
-                    Romance
-                </span>
-
-                <span>
-                    <i class="bi bi-rocket-takeoff-fill"></i>
-                    Sci-Fi
-                </span>
-
+                <div class="trending-actions">
+                    <button type="button" class="primary-button trending-action-btn" id="trending-details-btn" onclick="openTrendingDetails()">
+                        <i class="bi bi-info-circle-fill"></i> View Details
+                    </button>
+                    <a id="trending-watch-now" class="secondary-button trending-watch-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+                        <i class="bi bi-play-circle-fill"></i> Watch Now
+                    </a>
+                </div>
             </div>
-
         </div>
 
+        <!-- 2.3 SINGLE RECOMMENDATION HEADING -->
+        <h2 class="ott-recommendations-heading">Movies Recommended for You</h2>
+
+        <!-- 2.4 OTT PROVIDER ROWS (8 CANONICAL INDIAN PLATFORMS) -->
+        <div id="ott-provider-shelves" class="ott-provider-shelves">
+            <div class="shelves-loading">
+                <div class="spinner"></div>
+                <p>Loading personalized movies across Indian OTT platforms...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PROVIDER CATALOGUE SECTION (DEDICATED FULL-LIST VIEW)
+    ========================================================== -->
+    <section id="provider-catalogue-section" class="section">
+        <div class="section-top-bar">
+            <button type="button" class="back-home-button" onclick="goHome()">
+                <i class="bi bi-arrow-left"></i> Back to Home
+            </button>
+            <div class="provider-catalogue-header">
+                <div class="provider-title-row">
+                    <img id="provider-catalogue-logo" class="provider-header-logo" src="" alt="Provider Logo" style="display:none;">
+                    <h2 id="provider-catalogue-name">Netflix Movies</h2>
+                    <span id="provider-catalogue-count" class="provider-count-badge">0 Titles</span>
+                </div>
+                <p>Movies genuinely available on this platform in India, ranked by rating and your taste profile.</p>
+            </div>
+        </div>
+
+        <!-- 3.1 RELEASE YEAR FILTER -->
+        <div class="year-filter-bar">
+            <label for="provider-year-select" class="filter-label"><i class="bi bi-calendar3"></i> Release Year:</label>
+            <select id="provider-year-select" class="year-filter-select" onchange="setProviderYearFilter(this.value)">
+                <option value="all" selected>All Years</option>
+                <option value="2022-2026">2022–2026</option>
+                <option value="2018-2021">2018–2021</option>
+                <option value="2014-2017">2014–2017</option>
+                <option value="2010-2013">2010–2013</option>
+                <option value="2005-2009">2005–2009</option>
+                <option value="before-2005">Before 2005</option>
+            </select>
+        </div>
+
+        <!-- PROVIDER MOVIES GRID -->
+        <div id="provider-catalogue-grid" class="provider-catalogue-grid">
+            <!-- Dynamically populated -->
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="provider-catalogue-empty" class="empty-state" style="display:none;">
+            <i class="bi bi-film"></i>
+            <h3>No movies found in this year range</h3>
+            <p>Try selecting "All Years" or another release period.</p>
+            <button type="button" class="secondary-button" onclick="setProviderYearFilter('all')">Reset Year Filter</button>
+        </div>
+
+        <!-- LOAD MORE / PAGINATION -->
+        <div class="catalogue-pagination" id="provider-catalogue-pagination" style="display:none;">
+            <button type="button" class="secondary-button" id="provider-load-more-btn" onclick="loadMoreProviderMovies()">
+                Load More Titles
+            </button>
+        </div>
     </section>
 
 
@@ -553,6 +575,45 @@
                 </option>
 
             </select>
+
+            <label for="familiar-ott-filter">
+                OTT Platform:
+            </label>
+
+            <select
+                id="familiar-ott-filter"
+                class="ott-filter"
+                onchange="applyFilters('familiar')">
+
+                <option value="all">
+                    All Platforms
+                </option>
+
+                <option value="Netflix">
+                    Netflix
+                </option>
+
+                <option value="Amazon Prime Video">
+                    Amazon Prime Video
+                </option>
+
+                <option value="JioHotstar">
+                    JioHotstar
+                </option>
+
+                <option value="ZEE5">
+                    ZEE5
+                </option>
+
+                <option value="Sony LIV">
+                    Sony LIV
+                </option>
+
+                <option value="Apple TV">
+                    Apple TV
+                </option>
+
+            </select>
             
         </div>
 
@@ -572,174 +633,166 @@
          DISCOVER
     ====================================================== -->
 
-    <section
-        id="discover-section"
-        class="section">
-
-
-        <button
-            class="back-button"
-            onclick="showIndividual()">
-
-            ← Back
-
+    <section id="discover-section" class="section">
+        <button class="back-button" onclick="goHome()">
+            ← Back to Home
         </button>
 
+        <h2>✨ Discover Movies</h2>
+        <p>Choose your discovery path: Search by Vibe OR Search by Genre.</p>
 
-        <h2>
-            ✨ Discover Something New
-        </h2>
+        <!-- 5.4 VIBE AND GENRE ARE INDEPENDENT PATHS -->
+        <div id="discover-input-container" class="discover-input-container">
+            <!-- 5.1 FIRST SECTION: SEARCH BY VIBE -->
+            <div class="vibe-search-section">
+                <div class="vibe-search-header">
+                    <h3><i class="bi bi-sparkles"></i> Search by Vibe</h3>
+                    <p>Describe your mood or what you feel like watching in natural language</p>
+                </div>
+                <div class="vibe-search-bar">
+                    <input
+                        type="text"
+                        id="vibe-search-input"
+                        class="vibe-search-input"
+                        placeholder="e.g. Suggest something emotional but not depressing..."
+                        onkeydown="if (event.key === 'Enter') { searchByVibe(); }"
+                    >
+                    <button
+                        type="button"
+                        id="vibe-search-button"
+                        class="primary-button vibe-search-button"
+                        onclick="searchByVibe()"
+                    >
+                        <i class="bi bi-search"></i> Search Vibe
+                    </button>
+                </div>
+                <!-- SUGGESTED MOOD CHIPS -->
+                <div class="vibe-tags">
+                    <button type="button" class="vibe-tag" onclick="quickVibeSearch('Heartwarming')">❤️ Heartwarming</button>
+                    <button type="button" class="vibe-tag" onclick="quickVibeSearch('Mind-Bending')">🌀 Mind-Bending</button>
+                    <button type="button" class="vibe-tag" onclick="quickVibeSearch('Adrenaline')">⚡ Adrenaline</button>
+                    <button type="button" class="vibe-tag" onclick="quickVibeSearch('Feel Good')">😊 Feel Good</button>
+                    <button type="button" class="vibe-tag" onclick="quickVibeSearch('Spooky')">👻 Spooky</button>
+                    <button type="button" class="vibe-tag" onclick="quickVibeSearch('Thought-Provoking')">🧠 Thought-Provoking</button>
+                </div>
+            </div>
 
+            <!-- 5.2 VISIBLE OR DIVIDER -->
+            <div class="discover-or-separator">
+                <div class="or-line"></div>
+                <span class="or-badge">OR</span>
+                <div class="or-line"></div>
+            </div>
 
-        <p>
-            What would you like to explore today?
-        </p>
-
-
-
-        <!-- =================================================
-             VISUAL GENRE SELECTION
-        ================================================== -->
-
-        <div class="visual-genre-section">
-
-
-            <!-- PAGE 1 -->
-
-            <div
-                id="discover-page-1"
-                class="genre-page active">
-
-                <div
-                    id="discover-grid-1"
-                    class="visual-genre-grid">
+            <!-- 5.3 SECOND SECTION: SEARCH BY GENRE (VERTICALLY ARRANGED) -->
+            <div class="genre-search-vertical-section">
+                <div class="genre-search-header">
+                    <h3><i class="bi bi-grid-3x3-gap-fill"></i> Search by Genre</h3>
+                    <p>Select one or more genres below to discover matched titles</p>
                 </div>
 
-            </div>
-
-
-
-            <!-- PAGE 2 -->
-
-            <div
-                id="discover-page-2"
-                class="genre-page">
-
-                <div
-                    id="discover-grid-2"
-                    class="visual-genre-grid">
+                <div class="vertical-genres-list" id="vertical-genres-list">
+                    <label class="vertical-genre-item">
+                        <input type="checkbox" name="discover_genre" value="Action" onchange="updateVerticalGenreCount()">
+                        <span class="genre-check-mark"><i class="bi bi-check-lg"></i></span>
+                        <span class="genre-name"><i class="bi bi-lightning-charge-fill"></i> Action</span>
+                    </label>
+                    <label class="vertical-genre-item">
+                        <input type="checkbox" name="discover_genre" value="Comedy" onchange="updateVerticalGenreCount()">
+                        <span class="genre-check-mark"><i class="bi bi-check-lg"></i></span>
+                        <span class="genre-name"><i class="bi bi-emoji-laughing-fill"></i> Comedy</span>
+                    </label>
+                    <label class="vertical-genre-item">
+                        <input type="checkbox" name="discover_genre" value="Romance" onchange="updateVerticalGenreCount()">
+                        <span class="genre-check-mark"><i class="bi bi-check-lg"></i></span>
+                        <span class="genre-name"><i class="bi bi-heart-fill"></i> Romance</span>
+                    </label>
+                    <label class="vertical-genre-item">
+                        <input type="checkbox" name="discover_genre" value="Horror" onchange="updateVerticalGenreCount()">
+                        <span class="genre-check-mark"><i class="bi bi-check-lg"></i></span>
+                        <span class="genre-name"><i class="bi bi-emoji-dizzy-fill"></i> Horror</span>
+                    </label>
+                    <label class="vertical-genre-item">
+                        <input type="checkbox" name="discover_genre" value="Thriller" onchange="updateVerticalGenreCount()">
+                        <span class="genre-check-mark"><i class="bi bi-check-lg"></i></span>
+                        <span class="genre-name"><i class="bi bi-shield-shaded"></i> Thriller</span>
+                    </label>
+                    <label class="vertical-genre-item">
+                        <input type="checkbox" name="discover_genre" value="Sci-Fi" onchange="updateVerticalGenreCount()">
+                        <span class="genre-check-mark"><i class="bi bi-check-lg"></i></span>
+                        <span class="genre-name"><i class="bi bi-rocket-takeoff-fill"></i> Sci-Fi</span>
+                    </label>
+                    <label class="vertical-genre-item">
+                        <input type="checkbox" name="discover_genre" value="Adventure" onchange="updateVerticalGenreCount()">
+                        <span class="genre-check-mark"><i class="bi bi-check-lg"></i></span>
+                        <span class="genre-name"><i class="bi bi-compass-fill"></i> Adventure</span>
+                    </label>
+                    <label class="vertical-genre-item">
+                        <input type="checkbox" name="discover_genre" value="Drama" onchange="updateVerticalGenreCount()">
+                        <span class="genre-check-mark"><i class="bi bi-check-lg"></i></span>
+                        <span class="genre-name"><i class="bi bi-mask"></i> Drama</span>
+                    </label>
+                    <label class="vertical-genre-item">
+                        <input type="checkbox" name="discover_genre" value="Mystery" onchange="updateVerticalGenreCount()">
+                        <span class="genre-check-mark"><i class="bi bi-check-lg"></i></span>
+                        <span class="genre-name"><i class="bi bi-search"></i> Mystery</span>
+                    </label>
+                    <label class="vertical-genre-item">
+                        <input type="checkbox" name="discover_genre" value="Animation" onchange="updateVerticalGenreCount()">
+                        <span class="genre-check-mark"><i class="bi bi-check-lg"></i></span>
+                        <span class="genre-name"><i class="bi bi-stars"></i> Animation</span>
+                    </label>
                 </div>
 
+                <div class="vertical-genre-actions">
+                    <button type="button" class="primary-button discover-genre-submit-btn" onclick="discoverByVerticalGenres()">
+                        <i class="bi bi-binoculars-fill"></i> Discover Movies
+                    </button>
+                    <span id="vertical-genre-selected-count" class="selected-count-pill">0 selected</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5.5 DISCOVER RESULTS INTERFACE -->
+        <div id="discover-results-container" style="display:none;">
+            <div class="results-header-bar">
+                <button type="button" class="secondary-button" onclick="returnToDiscoverSearch()">
+                    <i class="bi bi-arrow-left"></i> Change Search
+                </button>
+                <div class="results-meta-title">
+                    <h3 id="discover-results-title">Discover Results</h3>
+                </div>
             </div>
 
+            <!-- PART 6: COMBINED FILTERS FOR DISCOVER -->
+            <div class="filter-controls">
+                <label for="discover-rating-filter">Minimum Rating:</label>
+                <select id="discover-rating-filter" class="rating-filter" onchange="applyFilters('discover')">
+                    <option value="0">Any Rating</option>
+                    <option value="6">6.0+</option>
+                    <option value="6.5">6.5+</option>
+                    <option value="7">7.0+</option>
+                    <option value="7.5">7.5+</option>
+                    <option value="8">8.0+</option>
+                    <option value="8.5">8.5+</option>
+                </select>
 
-
-            <!-- PAGE NAVIGATION -->
-
-            <div class="genre-navigation">
-
-
-                <button
-                    id="discover-prev"
-                    class="genre-nav-button"
-                    onclick="previousDiscoverGenres()">
-
-                    ← Previous
-
-                </button>
-
-
-                <span
-                    id="discover-page-indicator">
-
-                    1 / 2
-
-                </span>
-
-
-                <button
-                    id="discover-next"
-                    class="genre-nav-button"
-                    onclick="nextDiscoverGenres()">
-
-                    Next →
-
-                </button>
-
-
+                <label for="discover-ott-filter">OTT Platform:</label>
+                <select id="discover-ott-filter" class="ott-filter" onchange="applyFilters('discover')">
+                    <option value="all">All Providers</option>
+                    <option value="Netflix">Netflix</option>
+                    <option value="Amazon Prime Video">Amazon Prime Video</option>
+                    <option value="JioHotstar">JioHotstar</option>
+                    <option value="ZEE5">ZEE5</option>
+                    <option value="Amazon MX Player">Amazon MX Player</option>
+                    <option value="SonyLIV">SonyLIV</option>
+                    <option value="Apple TV+">Apple TV+</option>
+                    <option value="aha">aha</option>
+                </select>
             </div>
 
+            <div id="discover-results" class="results"></div>
         </div>
-
-
-
-        <!-- DISCOVER BUTTON -->
-
-        <button
-            class="primary-button"
-            onclick="getDiscoverRecommendations()">
-
-            Discover Movies
-
-        </button>
-
-
-        <!-- MINIMUM RATING FILTER -->
-
-        <div class="filter-controls">
-
-            <label for="discover-rating-filter">
-                Minimum Rating:
-            </label>
-
-            <select
-                id="discover-rating-filter"
-                class="rating-filter"
-
-                onchange="applyRatingFilter('discover')">
-
-                <option value="0">
-                    Any Rating
-                </option>
-
-                <option value="6">
-                    6.0+
-                </option>
-
-                <option value="6.5">
-                    6.5+
-                </option>
-
-                <option value="7">
-                    7.0+
-                </option>
-
-                <option value="7.5">
-                    7.5+
-                </option>
-
-                <option value="8">
-                    8.0+
-                </option>
-
-                <option value="8.5">
-                    8.5+
-                </option>
-
-            </select>
-            
-
-        </div>
-
-
-
-        <!-- RESULTS -->
-
-        <div
-            id="discover-results"
-            class="results">
-        </div>
-
     </section>
 
 
@@ -849,6 +902,25 @@
                 </option>
 
             </select>
+
+            <label for="group-ott-filter">
+                OTT Platform:
+            </label>
+
+            <select
+                id="group-ott-filter"
+                class="ott-filter"
+                onchange="applyFilters('group')">
+                <option value="all">All Providers</option>
+                <option value="Netflix">Netflix</option>
+                <option value="Amazon Prime Video">Amazon Prime Video</option>
+                <option value="JioHotstar">JioHotstar</option>
+                <option value="ZEE5">ZEE5</option>
+                <option value="Amazon MX Player">Amazon MX Player</option>
+                <option value="SonyLIV">SonyLIV</option>
+                <option value="Apple TV+">Apple TV+</option>
+                <option value="aha">aha</option>
+            </select>
             
 
         </div>
@@ -864,7 +936,384 @@
 
     </section>
 
+
+    <!-- =====================================================
+         PARTY MODE SECTION
+    ====================================================== -->
+
+    <section id="party-section" class="section">
+        <div class="section-top-bar">
+            <button type="button" class="back-home-button" onclick="goHome()">
+                <i class="bi bi-arrow-left"></i> Back to Home
+            </button>
+            <div class="section-title-wrap">
+                <h2><i class="bi bi-tv-fill"></i> Watch Party Mode</h2>
+                <p>Create a private room to watch a movie together with friends, or join an existing party with an invite code.</p>
+            </div>
+        </div>
+
+        <!-- 7.1 PARTY MODE LANDING PAGE (EXACTLY TWO ACTION CARDS) -->
+        <div id="party-landing-view" class="party-landing-container">
+            <div class="party-action-cards-grid">
+                <!-- A. CREATE PARTY CARD -->
+                <div class="party-action-card create-card" onclick="openCreatePartyStep1()" role="button" tabindex="0">
+                    <div class="party-card-glow"></div>
+                    <div class="party-card-icon"><i class="bi bi-plus-circle-fill"></i></div>
+                    <h3>Create Party</h3>
+                    <p>Start a private watch party, select a movie from the catalog, and invite friends to join.</p>
+                    <button type="button" class="primary-button party-btn">Create Party</button>
+                </div>
+
+                <!-- B. JOIN PARTY CARD -->
+                <div class="party-action-card join-card" onclick="openJoinPartyModal()" role="button" tabindex="0">
+                    <div class="party-card-glow"></div>
+                    <div class="party-card-icon"><i class="bi bi-ticket-perforated-fill"></i></div>
+                    <h3>Join Party</h3>
+                    <p>Enter your display name and invitation code to enter your friend's room waiting lobby.</p>
+                    <button type="button" class="secondary-button party-btn">Join Party</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7.3 PARTY ROOM UI (MINIMAL, CLEAN PRIVATE ROOM) -->
+        <div id="party-room-panel" class="party-room-panel" style="display:none;">
+            <!-- TOP BAR: NAME + CODE + COPY -->
+            <div class="party-room-header-bar">
+                <div class="party-title-col">
+                    <span id="party-status-badge" class="party-live-pill">WAITING FOR PARTICIPANTS</span>
+                    <h3 id="party-room-title">Friday Movie Night</h3>
+                    <p>Hosted by <strong id="party-room-host">Host</strong></p>
+                </div>
+                <div class="party-code-box">
+                    <span class="code-label">Party Code:</span>
+                    <div class="party-code-chip" onclick="copyPartyCode()" title="Click to copy code">
+                        <span id="party-room-code">PARTY-0000</span>
+                        <i class="bi bi-clipboard"></i>
+                    </div>
+                    <span id="party-copy-toast" class="party-copy-toast" style="display:none;">Copied!</span>
+                </div>
+            </div>
+
+            <!-- SELECTED MOVIE CARD -->
+            <div class="party-selected-movie-card">
+                <div class="movie-card-badge">Selected Movie</div>
+                <div class="selected-movie-flex">
+                    <img id="party-room-movie-poster" class="selected-movie-poster" src="" alt="Selected Movie Poster">
+                    <div class="selected-movie-info">
+                        <h4 id="party-room-movie-title">Movie Title</h4>
+                        <span id="party-room-movie-year" class="selected-movie-year">2023</span>
+                        <p class="selected-movie-note">Everyone in this room is watching this title together.</p>
+                        <div id="party-movie-watch-now-wrap" style="display:none;">
+                            <a id="party-movie-watch-now" class="watch-now-primary-btn" href="#" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-play-circle-fill"></i> Watch Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHARED VIDEO PLAYER CARD (STAGE 5) -->
+            <div id="party-player-card" class="party-player-card" style="display:none;">
+                <div class="party-player-header">
+                    <div class="player-title-info">
+                        <span id="party-player-tag" class="party-live-pill"><i class="bi bi-broadcast"></i> SYNCHRONIZED STREAM</span>
+                        <span id="party-source-attribution" class="party-source-attribution">
+                            <span id="party-source-label" class="party-source-pill">YOUTUBE</span>
+                            <span id="party-source-license" class="party-source-license"></span>
+                        </span>
+                    </div>
+                    <div class="player-sync-info">
+                        <span id="party-sync-indicator" class="party-sync-indicator in-sync"><i class="bi bi-check-circle-fill"></i> <span id="party-sync-text">In Sync</span></span>
+                        <span id="party-current-time-display" class="party-time-display">0:00 / 0:00</span>
+                    </div>
+                </div>
+
+                <div class="party-player-wrapper">
+                    <!-- FLOATING REACTIONS LAYER -->
+                    <div id="party-reactions-floating-layer" class="party-reactions-floating-layer"></div>
+
+                    <!-- PLAYER VIEWPORT -->
+                    <div id="party-player-viewport" class="party-player-viewport">
+                        <div class="party-player-placeholder">
+                            <i class="bi bi-film"></i>
+                            <p>Loading synchronized player...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOST CONTROLS BAR -->
+                <div id="party-host-controls-bar" class="party-host-controls-bar" style="display:none;">
+                    <button type="button" id="party-play-pause-btn" class="primary-button host-ctrl-btn" onclick="toggleHostPlayPause()">
+                        <i class="bi bi-play-fill"></i> Play
+                    </button>
+                    <input type="range" id="party-seek-slider" class="party-seek-slider" min="0" max="100" value="0"
+                           oninput="onSeekSliderInput(this.value)" onchange="onSeekSliderChange(this.value)">
+                    <div class="party-speed-wrap">
+                        <label for="party-speed-select">Speed:</label>
+                        <select id="party-speed-select" class="party-speed-select" onchange="onHostSpeedChange(this.value)">
+                            <option value="1.0" selected>1.0x</option>
+                            <option value="0.75">0.75x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- VIEWER CONTROLS NOTICE -->
+                <div id="party-viewer-controls-bar" class="party-viewer-controls-bar" style="display:none;">
+                    <i class="bi bi-shield-lock-fill"></i>
+                    <span>Host controls playback. Your stream automatically stays in sync.</span>
+                </div>
+            </div>
+
+            <!-- EMOJI REACTIONS BAR -->
+            <div id="party-reactions-card" class="party-reactions-card" style="display:none;">
+                <span class="reactions-label"><i class="bi bi-emoji-smile-fill"></i> Quick Reactions:</span>
+                <div class="reactions-buttons">
+                    <button type="button" class="reaction-emoji-btn" onclick="sendPartyEmoji('❤️')">❤️</button>
+                    <button type="button" class="reaction-emoji-btn" onclick="sendPartyEmoji('😂')">😂</button>
+                    <button type="button" class="reaction-emoji-btn" onclick="sendPartyEmoji('😮')">😮</button>
+                    <button type="button" class="reaction-emoji-btn" onclick="sendPartyEmoji('👏')">👏</button>
+                    <button type="button" class="reaction-emoji-btn" onclick="sendPartyEmoji('🔥')">🔥</button>
+                    <button type="button" class="reaction-emoji-btn" onclick="sendPartyEmoji('🍿')">🍿</button>
+                    <button type="button" class="reaction-emoji-btn" onclick="sendPartyEmoji('🎉')">🎉</button>
+                </div>
+            </div>
+
+            <!-- LOWER GRID: VIEWERS & CHAT -->
+            <div class="party-room-lower-grid">
+                <!-- VIEWERS LIST -->
+                <div class="party-viewers-card">
+                    <h4><i class="bi bi-people-fill"></i> Viewers in Room</h4>
+                    <div id="party-viewers-list" class="party-viewers-list">
+                        <!-- Populated dynamically with Display Name + Status -->
+                    </div>
+                </div>
+
+                <!-- IN-ROOM CHAT CARD -->
+                <div id="party-chat-card" class="party-chat-card">
+                    <h4><i class="bi bi-chat-dots-fill"></i> Room Chat</h4>
+                    <div id="party-chat-messages" class="party-chat-messages">
+                        <div class="party-chat-welcome">Welcome to the watch party! Send a message to everyone here.</div>
+                    </div>
+                    <form id="party-chat-form" class="party-chat-form" onsubmit="submitPartyChat(event)">
+                        <input type="text" id="party-chat-input" class="party-chat-input" placeholder="Type a message to the room..." maxlength="500" autocomplete="off">
+                        <button type="submit" id="party-chat-send-btn" class="primary-button party-chat-send-btn" title="Send message">
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ACTION BAR: READY + GATED START MOVIE -->
+            <div class="party-room-actions-bar">
+                <button type="button" id="party-ready-toggle-btn" class="primary-button" onclick="togglePartyParticipantReady()">
+                    <i class="bi bi-check-circle"></i> Ready to Join
+                </button>
+
+                <button type="button" id="party-start-btn" class="primary-button host-start-btn" onclick="triggerHostStartParty()" disabled>
+                    <i class="bi bi-play-fill"></i> Start Movie
+                </button>
+
+                <p id="party-gating-note" class="party-gating-note">
+                    Waiting for at least 2 participants (including host) and all viewers to mark ready.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MY WATCHLIST SECTION
+    ====================================================== -->
+
+    <section id="watchlist-section" class="section">
+        <div class="section-top-bar">
+            <button type="button" class="back-home-button" onclick="goHome()">
+                <i class="bi bi-arrow-left"></i> Back to Home
+            </button>
+            <div class="section-title-wrap">
+                <h2><i class="bi bi-bookmark-fill"></i> My Watchlist</h2>
+                <p>Movies you've saved to watch later. Filter by OTT streaming platform to stream immediately.</p>
+            </div>
+        </div>
+
+        <div class="watchlist-filter-bar">
+            <span class="section-count-badge" id="watchlist-count-badge">0 Movies</span>
+            <div class="watchlist-filter-inputs">
+                <label for="watchlist-ott-filter">Filter by OTT:</label>
+                <select id="watchlist-ott-filter" class="ott-filter" onchange="filterWatchlist(this.value)">
+                    <option value="all">All Platforms</option>
+                    <option value="Netflix">Netflix</option>
+                    <option value="Amazon Prime Video">Amazon Prime Video</option>
+                    <option value="JioHotstar">JioHotstar</option>
+                    <option value="ZEE5">ZEE5</option>
+                    <option value="Sony LIV">Sony LIV</option>
+                    <option value="Apple TV">Apple TV</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="watchlist-results" class="results"></div>
+        <div id="watchlist-empty-state" class="empty-state-card" style="display:none;">
+            <i class="bi bi-bookmark-plus empty-icon"></i>
+            <h3>Your Watchlist is empty</h3>
+            <p>Save movies you want to watch by clicking the bookmark icon on any movie card.</p>
+            <button type="button" class="primary-button" onclick="showDiscover()">Discover Movies</button>
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         LIKED MOVIES SECTION
+    ====================================================== -->
+
+    <section id="liked-section" class="section">
+        <div class="section-top-bar">
+            <button type="button" class="back-home-button" onclick="goHome()">
+                <i class="bi bi-arrow-left"></i> Back to Home
+            </button>
+            <div class="section-title-wrap">
+                <h2><i class="bi bi-heart-fill"></i> Liked Movies</h2>
+                <p>Your thumbs-up movie ratings. These directly train your personal Familiar recommendations.</p>
+            </div>
+        </div>
+
+        <div class="liked-filter-bar">
+            <span class="section-count-badge" id="liked-count-badge">0 Movies</span>
+        </div>
+
+        <div id="liked-results" class="results"></div>
+        <div id="liked-empty-state" class="empty-state-card" style="display:none;">
+            <i class="bi bi-heart empty-icon"></i>
+            <h3>No liked movies yet</h3>
+            <p>Like movies while browsing to shape your personalized recommendation model!</p>
+            <button type="button" class="primary-button" onclick="showFamiliar()">Explore Familiar Picks</button>
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MY PROFILE & TASTE INSIGHTS SECTION
+    ====================================================== -->
+
+    <section id="profile-section" class="section">
+        <div class="section-top-bar">
+            <button type="button" class="back-home-button" onclick="goHome()">
+                <i class="bi bi-arrow-left"></i> Back to Home
+            </button>
+            <div class="section-title-wrap">
+                <h2><i class="bi bi-person-badge-fill"></i> My Profile & Taste Settings</h2>
+                <p>Your personal account, streaming subscriptions, taste setup, and viewing insights.</p>
+            </div>
+        </div>
+
+        <div class="profile-layout-grid">
+            <!-- User Info Card -->
+            <div class="profile-card profile-user-card">
+                <div class="profile-avatar-large" id="profile-section-avatar">U</div>
+                <div class="profile-user-info">
+                    <h3 id="profile-section-name">User</h3>
+                    <p id="profile-section-email">user@example.com</p>
+                    <span class="profile-status-badge"><i class="bi bi-check-circle-fill"></i> Active Member</span>
+                </div>
+            </div>
+
+            <!-- Taste Profile Card -->
+            <div class="profile-card profile-taste-card">
+                <div class="card-header-with-action">
+                    <div>
+                        <h3><i class="bi bi-sliders"></i> Movie Taste Profile</h3>
+                        <p class="card-subtitle">Your onboarding preferences driving recommendation algorithms.</p>
+                    </div>
+                    <button type="button" class="primary-button taste-update-btn" onclick="startOnboarding(true)">
+                        <i class="bi bi-pencil-square"></i> Update Movie Taste
+                    </button>
+                </div>
+
+                <div class="taste-summary-sections">
+                    <div class="taste-summary-block">
+                        <span class="taste-block-label"><i class="bi bi-tags-fill"></i> Favorite Genres:</span>
+                        <div id="profile-genres-list" class="taste-pills-row">
+                            <span class="taste-empty-text">None set yet. Click Update Movie Taste to configure.</span>
+                        </div>
+                    </div>
+
+                    <div class="taste-summary-block">
+                        <span class="taste-block-label"><i class="bi bi-translate"></i> Preferred Languages:</span>
+                        <div id="profile-languages-list" class="taste-pills-row">
+                            <span class="taste-empty-text">Hindi & English (Default)</span>
+                        </div>
+                    </div>
+
+                    <div class="taste-summary-block">
+                        <span class="taste-block-label"><i class="bi bi-film"></i> Favorite Movies:</span>
+                        <div id="profile-movies-list" class="taste-movies-row">
+                            <span class="taste-empty-text">None picked yet.</span>
+                        </div>
+                    </div>
+
+                    <div class="taste-summary-block">
+                        <span class="taste-block-label"><i class="bi bi-tv-fill"></i> OTT Platforms:</span>
+                        <div id="profile-ott-list" class="taste-pills-row">
+                            <span class="taste-empty-text">All streaming platforms</span>
+                        </div>
+                    </div>
+
+                    <div class="taste-summary-block">
+                        <span class="taste-block-label"><i class="bi bi-emoji-smile-fill"></i> Movie Moods:</span>
+                        <div id="profile-moods-list" class="taste-pills-row">
+                            <span class="taste-empty-text">A mix of everything</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Taste Insights & Analytics Card -->
+            <div class="profile-card profile-insights-card" id="taste-insights-card">
+                <h3><i class="bi bi-pie-chart-fill"></i> Taste Insights & Analytics</h3>
+                <p class="card-subtitle">Aggregated metrics calculated from your likes, watchlist, and ratings.</p>
+
+                <div class="insights-stats-grid">
+                    <div class="insight-stat-box">
+                        <span class="stat-number" id="insight-liked-count">0</span>
+                        <span class="stat-label">Liked Movies</span>
+                    </div>
+                    <div class="insight-stat-box">
+                        <span class="stat-number" id="insight-watchlist-count">0</span>
+                        <span class="stat-label">Watchlist Saved</span>
+                    </div>
+                    <div class="insight-stat-box">
+                        <span class="stat-number" id="insight-genres-count">0</span>
+                        <span class="stat-label">Genres Preferred</span>
+                    </div>
+                    <div class="insight-stat-box">
+                        <span class="stat-number" id="insight-platforms-count">0</span>
+                        <span class="stat-label">OTT Subscriptions</span>
+                    </div>
+                </div>
+
+                <div class="insights-affinity-block">
+                    <h4>Top Genre Affinity</h4>
+                    <div id="insights-affinity-bars" class="affinity-bars-container">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
 </div>
+
+<!-- =========================================================
+     APP ATTRIBUTION FOOTER
+========================================================== -->
+<footer class="app-attribution-footer">
+    <div class="footer-attribution-content">
+        <p>Movie metadata and streaming availability powered by <a href="https://watchmode.com" target="_blank" rel="noopener">Watchmode.com</a> and JustWatch via <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>.</p>
+        <p class="attribution-disclaimer">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </div>
+</footer>
 
 
 
@@ -959,26 +1408,20 @@
 
 
 
-                <!-- =================================================
-                     WHERE TO WATCH
-                ================================================== -->
-
-                <div class="movie-detail-section">
-
-                    <h3>
-                        Where to Watch
-                    </h3>
-
-                    <div
-                        id="movie-detail-streaming"
-                        class="streaming-providers">
-                    </div>
-
-                    <p
-                        id="movie-detail-streaming-note"
-                        class="streaming-note">
-                    </p>
-
+                <!-- PART 4: SINGLE WATCH NOW BUTTON (NO MULTI-PROVIDER LIST) -->
+                <div class="movie-detail-section movie-watch-now-container">
+                    <a
+                        id="movie-detail-watch-now"
+                        class="watch-now-primary-button"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="bi bi-play-circle-fill"></i> Watch Now
+                    </a>
+                    <span id="movie-detail-watch-unavailable" class="watch-unavailable-badge" style="display:none;">
+                        <i class="bi bi-info-circle"></i> Streaming link currently unavailable in India
+                    </span>
                 </div>
 
 
@@ -1008,9 +1451,306 @@
 
 
 <!-- =========================================================
+     SET UP YOUR MOVIE TASTE: STICKY-NOTE NOTEBOOK ONBOARDING
+========================================================== -->
+
+<div id="onboarding-modal" class="onboarding-overlay" style="display:none;">
+    <div class="notebook-wrapper">
+        <!-- Notebook Wire / Spiral Spine -->
+        <div class="notebook-spine">
+            <span class="spine-wire"></span>
+            <span class="spine-wire"></span>
+            <span class="spine-wire"></span>
+            <span class="spine-wire"></span>
+            <span class="spine-wire"></span>
+            <span class="spine-wire"></span>
+            <span class="spine-wire"></span>
+            <span class="spine-wire"></span>
+        </div>
+
+        <!-- Sticky Note Square Card -->
+        <div class="sticky-notebook-page" id="sticky-notebook-page">
+            <div class="sticky-pin"></div>
+
+            <!-- Sticky Note Header -->
+            <div class="sticky-page-header">
+                <div class="sticky-step-pill" id="sticky-step-badge">1/5</div>
+                <h3 class="sticky-page-title">Set Up Your Movie Taste</h3>
+                <button type="button" class="sticky-close" onclick="dismissOnboarding()" title="Close">×</button>
+            </div>
+
+            <!-- Questions Container -->
+            <div class="sticky-questions-container" id="sticky-questions-container">
+
+                <!-- QUESTION 1/5: FAVOURITE GENRES -->
+                <div class="sticky-q-pane active" id="onboarding-q-1">
+                    <h4 class="sticky-q-heading">What genres do you love?</h4>
+                    <p class="sticky-q-caption">Pick up to 3 genres to define your initial recommendation taste.</p>
+                    <div class="sticky-genres-grid" id="onboarding-genres-grid">
+                        <button type="button" class="sticky-pill" data-genre="Action" onclick="toggleOnboardingGenre(this)">
+                            <i class="bi bi-lightning-charge-fill"></i> Action
+                        </button>
+                        <button type="button" class="sticky-pill" data-genre="Comedy" onclick="toggleOnboardingGenre(this)">
+                            <i class="bi bi-emoji-laughing-fill"></i> Comedy
+                        </button>
+                        <button type="button" class="sticky-pill" data-genre="Romance" onclick="toggleOnboardingGenre(this)">
+                            <i class="bi bi-heart-fill"></i> Romance
+                        </button>
+                        <button type="button" class="sticky-pill" data-genre="Horror" onclick="toggleOnboardingGenre(this)">
+                            <i class="bi bi-moon-stars-fill"></i> Horror
+                        </button>
+                        <button type="button" class="sticky-pill" data-genre="Thriller" onclick="toggleOnboardingGenre(this)">
+                            <i class="bi bi-eye-fill"></i> Thriller
+                        </button>
+                        <button type="button" class="sticky-pill" data-genre="Sci-Fi" onclick="toggleOnboardingGenre(this)">
+                            <i class="bi bi-rocket-takeoff-fill"></i> Sci-Fi
+                        </button>
+                        <button type="button" class="sticky-pill" data-genre="Adventure" onclick="toggleOnboardingGenre(this)">
+                            <i class="bi bi-compass-fill"></i> Adventure
+                        </button>
+                        <button type="button" class="sticky-pill" data-genre="Drama" onclick="toggleOnboardingGenre(this)">
+                            <i class="bi bi-mask"></i> Drama
+                        </button>
+                        <button type="button" class="sticky-pill" data-genre="Mystery" onclick="toggleOnboardingGenre(this)">
+                            <i class="bi bi-search"></i> Mystery
+                        </button>
+                        <button type="button" class="sticky-pill" data-genre="Animation" onclick="toggleOnboardingGenre(this)">
+                            <i class="bi bi-stars"></i> Animation
+                        </button>
+                    </div>
+                    <p class="sticky-limit-notice" id="sticky-genre-notice">Choose up to 3 genres</p>
+                </div>
+
+                <!-- QUESTION 2/5: PREFERRED LANGUAGES -->
+                <div class="sticky-q-pane" id="onboarding-q-2" style="display:none;">
+                    <h4 class="sticky-q-heading">Which languages do you prefer?</h4>
+                    <p class="sticky-q-caption">Select Hindi, English, or both for your movie recommendations.</p>
+                    <div class="sticky-languages-grid" id="onboarding-languages-grid">
+                        <button type="button" class="sticky-lang-card" data-lang="Hindi" onclick="toggleOnboardingLanguage(this)">
+                            <span class="lang-flag">🇮🇳</span>
+                            <span class="lang-name">Hindi</span>
+                            <span class="lang-sub">Bollywood & Hindi Cinema</span>
+                        </button>
+                        <button type="button" class="sticky-lang-card" data-lang="English" onclick="toggleOnboardingLanguage(this)">
+                            <span class="lang-flag">🌐</span>
+                            <span class="lang-name">English</span>
+                            <span class="lang-sub">Hollywood & Global English</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QUESTION 3/5: FAVOURITE MOVIES -->
+                <div class="sticky-q-pane" id="onboarding-q-3" style="display:none;">
+                    <h4 class="sticky-q-heading">Pick a few movies you really like.</h4>
+                    <p class="sticky-q-caption">Search real movie titles. Pick movies that represent what you love.</p>
+                    
+                    <div class="sticky-search-wrapper">
+                        <div class="sticky-search-box">
+                            <i class="bi bi-search"></i>
+                            <input
+                                type="text"
+                                id="onboarding-movie-search-input"
+                                placeholder="Type movie title (e.g. Toy Story, Inception, Titanic)..."
+                                oninput="onOnboardingSearchInput(this.value)"
+                                autocomplete="off"
+                            >
+                            <span id="onboarding-search-loader" class="sticky-search-loader" style="display:none;">
+                                <i class="bi bi-arrow-repeat spin"></i>
+                            </span>
+                        </div>
+                        <div id="onboarding-search-dropdown" class="sticky-search-dropdown" style="display:none;">
+                            <!-- Search results items -->
+                        </div>
+                    </div>
+
+                    <div class="sticky-selected-movies-section">
+                        <span class="sticky-selected-label">Your Picked Movies:</span>
+                        <div id="onboarding-selected-movies-list" class="sticky-selected-chips">
+                            <span class="sticky-empty-note">No movies picked yet. Type above to add titles!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 4/5: OTT PLATFORMS -->
+                <div class="sticky-q-pane" id="onboarding-q-4" style="display:none;">
+                    <h4 class="sticky-q-heading">Which OTT platforms do you use?</h4>
+                    <p class="sticky-q-caption">Select the streaming platforms you subscribe to or watch.</p>
+                    <div class="sticky-ott-grid" id="onboarding-ott-grid">
+                        <button type="button" class="sticky-ott-item" data-ott="Netflix" onclick="toggleOnboardingOtt(this)">
+                            <span class="ott-icon-badge netflix-badge">N</span>
+                            <span class="ott-title">Netflix</span>
+                        </button>
+                        <button type="button" class="sticky-ott-item" data-ott="Amazon Prime Video" onclick="toggleOnboardingOtt(this)">
+                            <span class="ott-icon-badge prime-badge">prime</span>
+                            <span class="ott-title">Amazon Prime Video</span>
+                        </button>
+                        <button type="button" class="sticky-ott-item" data-ott="JioHotstar" onclick="toggleOnboardingOtt(this)">
+                            <span class="ott-icon-badge hotstar-badge">★</span>
+                            <span class="ott-title">JioHotstar</span>
+                        </button>
+                        <button type="button" class="sticky-ott-item" data-ott="ZEE5" onclick="toggleOnboardingOtt(this)">
+                            <span class="ott-icon-badge zee-badge">Z5</span>
+                            <span class="ott-title">ZEE5</span>
+                        </button>
+                        <button type="button" class="sticky-ott-item" data-ott="Sony LIV" onclick="toggleOnboardingOtt(this)">
+                            <span class="ott-icon-badge sony-badge">LIV</span>
+                            <span class="ott-title">Sony LIV</span>
+                        </button>
+                        <button type="button" class="sticky-ott-item" data-ott="Apple TV" onclick="toggleOnboardingOtt(this)">
+                            <span class="ott-icon-badge apple-badge"></span>
+                            <span class="ott-title">Apple TV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QUESTION 5/5: MOVIE MOODS -->
+                <div class="sticky-q-pane" id="onboarding-q-5" style="display:none;">
+                    <h4 class="sticky-q-heading">What kind of movies do you usually watch?</h4>
+                    <p class="sticky-q-caption">Pick the moods or vibes that match your movie cravings.</p>
+                    <div class="sticky-moods-grid" id="onboarding-moods-grid">
+                        <button type="button" class="sticky-mood-item" data-mood="Feel-good and light" onclick="toggleOnboardingMood(this)">
+                            <span class="mood-icon">☀️</span>
+                            <span class="mood-name">Feel-good and light</span>
+                        </button>
+                        <button type="button" class="sticky-mood-item" data-mood="Intense and thrilling" onclick="toggleOnboardingMood(this)">
+                            <span class="mood-icon">⚡</span>
+                            <span class="mood-name">Intense and thrilling</span>
+                        </button>
+                        <button type="button" class="sticky-mood-item" data-mood="Emotional and meaningful" onclick="toggleOnboardingMood(this)">
+                            <span class="mood-icon">🌿</span>
+                            <span class="mood-name">Emotional and meaningful</span>
+                        </button>
+                        <button type="button" class="sticky-mood-item" data-mood="Mind-bending and thought-provoking" onclick="toggleOnboardingMood(this)">
+                            <span class="mood-icon">🌀</span>
+                            <span class="mood-name">Mind-bending and thought-provoking</span>
+                        </button>
+                        <button type="button" class="sticky-mood-item" data-mood="Dark and gritty" onclick="toggleOnboardingMood(this)">
+                            <span class="mood-icon">🌑</span>
+                            <span class="mood-name">Dark and gritty</span>
+                        </button>
+                        <button type="button" class="sticky-mood-item" data-mood="A mix of everything" onclick="toggleOnboardingMood(this)">
+                            <span class="mood-icon">🎲</span>
+                            <span class="mood-name">A mix of everything</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- STRICT REQUIREMENT: Back, Next/Finish, and Skip on ALL 5 questions -->
+            <div class="sticky-footer-nav">
+                <button type="button" class="sticky-nav-btn sticky-btn-back" id="onboarding-back-btn" onclick="prevOnboardingStep()" style="visibility:hidden;">
+                    <i class="bi bi-arrow-left"></i> Back
+                </button>
+                <div class="sticky-footer-right">
+                    <button type="button" class="sticky-nav-btn sticky-btn-skip" id="onboarding-skip-btn" onclick="skipOnboardingStep()">
+                        Skip
+                    </button>
+                    <button type="button" class="sticky-nav-btn sticky-btn-next" id="onboarding-next-btn" onclick="nextOnboardingStep()">
+                        Next <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- =========================================================
+     WATCH PARTY MODALS
+========================================================== -->
+
+<!-- CREATE WATCH PARTY MODAL -->
+<!-- PARTY CREATE STEP 1 MODAL -->
+<div id="party-create-step1-modal" class="party-modal-backdrop" style="display:none;">
+    <div class="party-modal-card">
+        <button type="button" class="party-modal-close" onclick="closePartyModals()">×</button>
+        <div class="party-modal-header">
+            <span class="party-modal-icon">🍿</span>
+            <h3>Create a Watch Party</h3>
+            <p>Step 1/2: Name your watch party</p>
+        </div>
+        <form onsubmit="goToPartyStep2(event)">
+            <label for="party-name-input">Party Name:</label>
+            <input type="text" id="party-name-input" placeholder="e.g. Friday Movie Night, Weekend Marathon" required>
+
+
+
+
+            <div class="party-modal-actions">
+                <button type="button" class="secondary-button" onclick="closePartyModals()">Cancel</button>
+                <button type="submit" class="primary-button">Continue to Movie Selection →</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- PARTY CREATE STEP 2 MODAL: SELECT EXACTLY ONE MOVIE -->
+<div id="party-create-step2-modal" class="party-modal-backdrop" style="display:none;">
+    <div class="party-modal-card wide">
+        <button type="button" class="party-modal-close" onclick="closePartyModals()">×</button>
+        <div class="party-modal-header">
+            <span class="party-modal-icon">🎬</span>
+            <h3>Select a Movie for Party</h3>
+            <p>Step 2/2: Search the catalog and choose exactly one movie for everyone to watch</p>
+        </div>
+        <div class="party-search-box">
+            <input type="text" id="party-movie-search-input" class="party-input" placeholder="Type movie name to search (e.g. Inception, Dark Knight)..." oninput="searchPartyMovies(this.value)">
+        </div>
+
+        <div id="party-movie-search-results" class="party-movie-search-results">
+            <!-- Dynamically populated -->
+        </div>
+
+        <div id="party-selected-preview" class="party-selected-preview" style="display:none;">
+            <span class="preview-label">Selected Movie:</span>
+            <div class="preview-chip">
+                <img id="party-selected-poster" src="" alt="Movie">
+                <div class="preview-text">
+                    <strong id="party-selected-title">Movie Title</strong>
+                    <span id="party-selected-year">2023</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="party-modal-actions">
+            <button type="button" class="secondary-button" onclick="openCreatePartyStep1()">← Back</button>
+            <button type="button" id="party-create-finish-btn" class="primary-button" onclick="finalizeCreateParty()" disabled>
+                Create Room & Get Code
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- PARTY JOIN MODAL -->
+<div id="party-join-modal" class="party-modal-backdrop" style="display:none;">
+    <div class="party-modal-card">
+        <button type="button" class="party-modal-close" onclick="closePartyModals()">×</button>
+        <div class="party-modal-header">
+            <span class="party-modal-icon">🎟️</span>
+            <h3>Join Watch Party</h3>
+            <p>Enter the party code and your display name to join.</p>
+        </div>
+        <form onsubmit="submitJoinParty(event)">
+            <label for="party-join-name-input">Your Display Name:</label>
+            <input type="text" id="party-join-name-input" placeholder="Your name in the party" required>
+
+            <label for="party-join-code-input">Party Code:</label>
+            <input type="text" id="party-join-code-input" placeholder="e.g. PARTY-4821" style="text-transform:uppercase;" required>
+
+            <div class="party-modal-actions">
+                <button type="button" class="secondary-button" onclick="closePartyModals()">Cancel</button>
+                <button type="submit" class="primary-button">Join Party</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =========================================================
      JAVASCRIPT
 ========================================================== -->
 
+<script src="/static/party_player.js"></script>
 <script src="/static/script.js"></script>
 
 </body>

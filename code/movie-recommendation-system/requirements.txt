@@ -4,3 +4,4 @@ python-dotenv
 scikit-learn
 Werkzeug
 requests
+gunicorn; sys_platform != 'win32'
